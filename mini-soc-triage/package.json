@@ -1,0 +1,10 @@
+{
+  "name": "mini-soc-triage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini SOC triage dashboard: detection rules, MITRE ATT&CK mapping, and plain-English alert triage on sample logs.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

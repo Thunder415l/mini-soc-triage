@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: mini-soc-triage
+    buildCommand: "true"
+    staticPublishPath: .

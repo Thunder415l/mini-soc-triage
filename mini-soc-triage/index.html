@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini SOC Triage Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">SOC practice project</p>
+    <h1>Mini SOC Triage Dashboard</h1>
+    <p class="sub">Load sample security logs. The tool runs detection rules, maps each alert to MITRE ATT&amp;CK, and explains the next step in plain English.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="data-title">
+      <div class="card-head">
+        <h2 id="data-title">1. Pick a log set</h2>
+        <span id="rule-count" class="pill"></span>
+      </div>
+      <p class="hint">These are sample logs made for practice. No live data is used.</p>
+      <div id="samples" class="samples" role="group" aria-label="Sample log sets"></div>
+
+      <div class="custom-logs">
+        <button id="custom-toggle" class="btn ghost" type="button" aria-expanded="false" aria-controls="custom-panel">Load your own logs</button>
+        <div id="custom-panel" class="custom-panel" hidden>
+          <p class="hint">Paste a JSON array of events, JSON lines (one object per line), or CSV with a header row. Each event needs a time in <code>ts</code> and a <code>source</code> field. Common names like <code>timestamp</code>, <code>source_ip</code>, and <code>username</code> also work.</p>
+          <label class="sr-only" for="custom-input">Your log events</label>
+          <textarea id="custom-input" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"
+            placeholder='[{"ts":"2026-12-20T02:10:00Z","source":"ssh","host":"web01","user":"root","src_ip":"203.0.113.45","action":"login_failed"}]'></textarea>
+          <div class="row">
+            <button id="custom-run" class="btn primary" type="button">Analyze logs</button>
+            <label class="btn file-btn">Choose file<input id="custom-file" type="file" accept=".json,.jsonl,.ndjson,.csv,.txt" hidden></label>
+          </div>
+          <p id="custom-error" class="error" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats" class="stats" aria-label="Summary"></section>
+
+    <div class="toolbar">
+      <button id="export-btn" class="btn small" type="button">Download report</button>
+      <button id="reset-btn" class="btn small" type="button" disabled>Reset triage marks</button>
+    </div>
+
+    <div class="layout">
+      <section class="card alerts-card" aria-labelledby="alerts-title">
+        <div class="card-head">
+          <h2 id="alerts-title">2. Alerts</h2>
+          <span id="alert-count" class="pill"></span>
+        </div>
+        <div id="filters" class="filters" role="group" aria-label="Filter alerts by triage status"></div>
+        <ul id="alerts" class="alerts"></ul>
+      </section>
+
+      <section id="detail" class="card detail-card" aria-labelledby="detail-title" aria-live="polite">
+        <h2 id="detail-title">3. Alert details</h2>
+        <p id="detail-empty" class="hint">Select an alert on the left to see the evidence, the MITRE ATT&amp;CK technique, and what to do next.</p>
+        <div id="detail-body" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Learning tool with sample data. A real analyst also checks asset owners, business context, and threat intelligence before closing an alert.</p>
+  </footer>
+
+  <script src="samples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
