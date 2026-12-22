@@ -3,4 +3,4 @@ services:
     runtime: static
     name: mini-soc-triage
     buildCommand: "true"
-    staticPublishPath: .
+    staticPublishPath: ./mini-soc-triage
